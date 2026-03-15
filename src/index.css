@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 174 72% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 10%;
+
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 174 72% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 174 72% 40%;
+
+    --radius: 0.5rem;
+
+    --pink: 330 80% 60%;
+    --pink-foreground: 0 0% 100%;
+
+    --nav-bg: 220 20% 97% / 0.8;
+    --section-alt: 220 15% 94%;
+    --glow: 174 72% 40%;
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 210 20% 90%;
+
+    --card: 222 25% 12%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 222 25% 12%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 174 72% 50%;
+    --primary-foreground: 222 30% 8%;
+
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 222 20% 16%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 174 72% 50%;
+    --accent-foreground: 222 30% 8%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 90%;
+
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 174 72% 50%;
+
+    --pink: 330 80% 65%;
+    --pink-foreground: 222 30% 8%;
+
+    --nav-bg: 222 30% 8% / 0.85;
+    --section-alt: 222 25% 10%;
+    --glow: 174 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  section {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: section-reveal 0.6s ease forwards;
+  }
+
+  @keyframes section-reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(200,100%,60%)] via-[hsl(260,100%,65%)] to-[hsl(300,100%,65%)];
+  }
+
+  .glow {
+    box-shadow: 0 0 20px hsl(var(--glow) / 0.15), 0 0 60px hsl(var(--glow) / 0.05);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.3);
+  }
+
+  .section-padding {
+    @apply px-6 py-20 md:py-28 lg:py-32;
+  }
+
+  .nav-blur {
+    backdrop-filter: blur(12px) saturate(180%);
+    background: hsl(var(--nav-bg));
+  }
+
+  .skill-bar-bg {
+    @apply bg-secondary rounded-full overflow-hidden;
+  }
+
+  .skill-bar-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-[hsl(200,100%,60%)] via-[hsl(260,100%,65%)] to-[hsl(300,100%,65%)];
+  }
+
+  .text-gradient-btn {
+    @apply bg-gradient-to-r from-[hsl(200,100%,60%)] via-[hsl(260,100%,65%)] to-[hsl(300,100%,65%)] text-white;
+  }
+}
